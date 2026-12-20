@@ -181,10 +181,37 @@ const nat=list.filter(it=>!hidden.has(it.ref));
 const ord=edits.find(e=>e.kind==='order'&&e.day===i);let content=nat;
 if(ord){const inS=nat.filter(x=>ord.seq.includes(x.ref)).sort((a,b)=>ord.seq.indexOf(a.ref)-ord.seq.indexOf(b.ref));let j=0;content=nat.map(x=>ord.seq.includes(x.ref)?inS[j++]:x)}
 return content.map((c,k)=>({...c,t:nat[k].t,slot:nat[k]}))};
+// what to bring, keyed "day index|stop title"
+const BRING={
+'0|Leave home':['ID for everyone (18+ needs it)','Phones, chargers, battery pack','Headphones','Swimsuit in your carry-on','Any meds in your carry-on','Empty water bottle (fill after security)'],
+'0|DL0428 · LAX → Līhuʻe':['Hoodie (planes get cold)','Shows downloaded','Snacks','Neck pillow'],
+'0|Land at Līhuʻe':["Dad: driver's license + credit card for the car"],
+'0|Safeway Kapaʻa run':['Reusable bags (Kauai stores charge or skip plastic)','Grocery list','Cooler bag if you have one'],
+'1|Swim shorts in Kapaʻa town':['Wallet','Everyone\'s sizes'],
+'1|Coastal path':['Water bottles','Sunscreen (reef-safe)','Hats + sunglasses','ID + card for bike rental'],
+'1|Surf lesson · Kalapaki Beach':['Swimsuits on under clothes','Towels','Reef-safe sunscreen','Water','Dry clothes for after','No jewelry or phones in the water'],
+'2|Leave Kapaʻa':['Dramamine (take it before boarding)','Breakfast to eat in the car'],
+'2|The raft trip':['Swimsuits on','Towel each','Dry bag for phones and wallets','Hat or sunglasses with a strap','Light windbreaker (spray gets cold)','Reef-safe sunscreen','Water','Waterproof phone case or GoPro','Cash for the crew tip'],
+'3|Leave early':['Full gas tank','Hoodie or layer (cooler up top)','Snacks + breakfast'],
+'3|Canyon lookouts':['Card for the park fee','Camera'],
+'3|Hike Pihea or Canyon Trail':['Shoes with grip (it\'s muddy)','2 liters of water each','Snacks','Rain jacket','Sunscreen + bug spray','Plastic bag for muddy shoes'],
+'3|Kauaʻi Festival of Lights':['Light jacket','Phone for photos'],
+'4|Christmas at the condo':['Picnic lunch','2+ liters of water each','Rain shells','Shoes that can get muddy'],
+'4|Check in at Waipa Park and Ride':['Screenshot of the shuttle QR code (no signal at the park)','ID'],
+'4|Hike to Hanakāpīʻai Beach':['Water (more than you think)','Picnic + snacks','Rain shell','Sunscreen + bug spray','Small first-aid kit','Dry socks','Trash bag (pack it all out)','Towel left in the car'],
+'4|Christmas dinner · Kukui\'s':['A clean shirt and shorts','Change out of muddy shoes'],
+'5|Check out':['Everything from the safe and drawers','Beach bag packed separately','Camera gear where you can reach it'],
+'5|Snorkel Poʻipū Beach Park':['Masks + snorkels','Reef shoes','Towels','Reef-safe sunscreen','Water'],
+'5|Set up the camera':['Camera + tripod','Remote or phone app for the shutter','Spare batteries + memory cards','Lens cloth','Bag to weigh down the tripod','Matching shorts'],
+'5|Rinse, change, drive to Līhuʻe':['Dry clothes for the flight','Plastic bag for wet swimsuits','No fresh fruit or plants in bags'],
+'5|DL0375 · red-eye home':['Hoodie','Neck pillow','Chargers','Headphones']};
+let ticks={};try{ticks=JSON.parse(localStorage.getItem('kx-bring')||'{}')}catch(e){}
+const bringHTML=(d,it)=>{if(it.src!=='base')return '';const key=d+'|'+it.h.replace(/&#39;|\\'/g,"'"),list=BRING[key];if(!list)return '';
+return `<div class="bring"><p class="bh">What to bring</p>${list.map((x,i)=>{const k=key+'|'+i;return `<label class="bi"><input type="checkbox" data-tk="${esc(k)}"${ticks[k]?' checked':''}><span>${esc(x)}</span></label>`}).join('')}</div>`};
 const editBtn=(it,k,n)=>`${it.src==='swap'?`<p class="was">Replaced: ${it.was}</p>`:''}<div class="ctl"><button class="ebtn" data-mv="-1" data-ref="${esc(it.ref)}"${k===0?' disabled':''} aria-label="Move earlier">↑ Earlier</button><button class="ebtn" data-mv="1" data-ref="${esc(it.ref)}"${k===n-1?' disabled':''} aria-label="Move later">↓ Later</button>${it.src==='swap'?`<button class="ebtn" data-rm="${esc(it.key)}">Restore original</button>`:''}<button class="ebtn del" data-del="${esc(it.ref)}">Delete</button></div>`;
 const dayFoot=i=>{const h=edits.filter(e=>e.kind==='hide'&&e.day===i).length,o=edits.some(e=>e.kind==='order'&&e.day===i);return h||o?`<div class="dfoot">${h?`<span>${h} stop${h>1?'s':''} deleted</span><button class="ebtn" data-undo="hide">Bring back</button>`:''}${o?`<span>Custom order</span><button class="ebtn" data-undo="order">Reset order</button>`:''}</div>`:''};
 const renderDay=(openIdx)=>{const x=DAYS[sel];const items=planItems(sel);
-dayEl.innerHTML=`<article class="dcard" style="--c:${x.c};--c2:${x.c2}"><div class="dhead"><small>${x.w} Dec ${x.d} · ${x.r}</small><h2>${x.t}</h2><span class="vibe">${x.v}</span></div><ul class="acc">${items.map((it,k)=>`<li class="${it.src}"><details${(openIdx!=null&&(it.key===openIdx||(it.src!=='add'&&it.bi===openIdx)))?' open':''}><summary><time>${it.t}</time><b>${it.h}</b><i aria-hidden="true">+</i></summary><div class="body">${it.tags.length?`<div class="tags">${it.tags.map(g=>`<span>${g}</span>`).join('')}</div>`:''}<p>${it.d}</p>${link(it.m,it.ex)}${editBtn(it,k,items.length)}</div></details></li>`).join('')}</ul>${dayFoot(sel)}<p class="note">${x.note}</p></article>`;
+dayEl.innerHTML=`<article class="dcard" style="--c:${x.c};--c2:${x.c2}"><div class="dhead"><small>${x.w} Dec ${x.d} · ${x.r}</small><h2>${x.t}</h2><span class="vibe">${x.v}</span></div><ul class="acc">${items.map((it,k)=>`<li class="${it.src}"><details${(openIdx!=null&&(it.key===openIdx||(it.src!=='add'&&it.bi===openIdx)))?' open':''}><summary><time>${it.t}</time><b>${it.h}</b><i aria-hidden="true">+</i></summary><div class="body">${it.tags.length?`<div class="tags">${it.tags.map(g=>`<span>${g}</span>`).join('')}</div>`:''}<p>${it.d}</p>${bringHTML(sel,it)}${link(it.m,it.ex)}${editBtn(it,k,items.length)}</div></details></li>`).join('')}</ul>${dayFoot(sel)}<p class="note">${x.note}</p></article>`;
 try{sessionStorage.setItem('kx-day',sel)}catch(e){}if(shoresReady)drawWx()};
 const go=(i,openIdx)=>{sel=(i+DAYS.length)%DAYS.length;renderDays();renderDay(openIdx);const a=daysEl.querySelector('[aria-pressed=true]');a&&a.scrollIntoView({inline:'center',block:'nearest',behavior:'smooth'})};
 daysEl.addEventListener('click',e=>{const b=e.target.closest('.chip');if(b)go(+b.dataset.i)});
@@ -243,6 +270,7 @@ const persistLocal=()=>{try{localStorage.setItem('kx-plan',JSON.stringify(edits)
 const saveEdit=async(ed,remove)=>{edits=edits.filter(x=>!remove.includes(x)).concat(ed);persistLocal();renderDay();tick();
 if(planDb){try{for(const r of remove)await planDb.doc('plan/'+r.id).delete();await planDb.doc('plan/'+ed.id).set(ed)}catch(e){}}};
 const removeEdit=async id=>{edits=edits.filter(x=>x.id!==id);persistLocal();renderDay();tick();if(planDb){try{await planDb.doc('plan/'+id).delete()}catch(e){}}};
+dayEl.addEventListener('change',e=>{const c=e.target.closest('[data-tk]');if(!c)return;if(c.checked)ticks[c.dataset.tk]=1;else delete ticks[c.dataset.tk];try{localStorage.setItem('kx-bring',JSON.stringify(ticks))}catch(_){}});
 dayEl.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;const day=sel;
 if(b.dataset.rm){removeEdit(b.dataset.rm);return}
 if(b.dataset.mv){const items=planItems(day),refs=items.map(x=>x.ref),k=refs.indexOf(b.dataset.ref),j=k+(+b.dataset.mv);if(k<0||j<0||j>=refs.length)return;[refs[k],refs[j]]=[refs[j],refs[k]];

@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#3f9bb0">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Kauai">
+<title>The Hellyars' Kauai Christmas</title>
+<meta name="claude:search" content="A phone-first trip dashboard for a six-day Christmas trip to Kauai in a dark retro surf-poster style. It has a countdown, a day-by-day agenda where each stop opens for details and flight links, a small weather-by-shore strip, booking cards, a next-up timer and a search for beaches and food. A Crew HQ page holds a group chat with photos, a shared memories wall and a four-player Pong game.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=DM+Sans:opsz,wght@9..40,400;9..40,600;9..40,700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f5f3ef,#1c2a2d);--card:light-dark(#fff,#253639);--ink:light-dark(#101a1c,#eef2f1);--mute:light-dark(#5b6669,#a8bcbc);--line:light-dark(#dcdedb,#364b4f);--deep:#0e2f33;--teal:#0f7c78;--org:#e8641e;--mus:#f0a24a;--pink:#b8321e;--acc:light-dark(#c4501a,#f08a4a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "DM Sans",system-ui,sans-serif;overflow-x:clip;padding-bottom:calc(110px + env(safe-area-inset-bottom))}
+h1,h2,h3{font-family:Anton,Impact,"Arial Narrow",sans-serif;font-weight:400;line-height:1.02;margin:0}
+a{color:inherit}button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--mus);outline-offset:2px}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{position:relative;overflow:hidden;background:#3f9bb0;padding-top:env(safe-area-inset-top)}
+.hero>svg{display:block;width:100%;height:clamp(190px,50vw,250px)}
+.hero .txt{position:absolute;left:0;right:0;bottom:16px;padding:0 18px;max-width:760px;margin:0 auto}
+.hero h1{font-size:clamp(32px,9vw,56px);color:#fff;line-height:.95;text-shadow:3px 3px 0 #0e3b39}
+.hero h1 span{display:block;color:#ffe2b0}
+.hero .sub{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;margin-top:8px;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.45);font-weight:700;font-size:13px}
+.count{display:inline-flex;align-items:baseline;gap:6px;background:#e8641e;color:#fff;border:2px solid #08191b;border-radius:8px;padding:2px 10px;box-shadow:2px 2px 0 #08191b}
+.count b{font-family:Anton,sans-serif;font-weight:400;font-size:20px}
+</style>
+<header class="hero">
+<svg viewBox="0 0 400 170" preserveAspectRatio="xMaxYMax slice" aria-hidden="true">
+<defs>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3f9bb0"/><stop offset=".55" stop-color="#e9b27a"/><stop offset="1" stop-color="#f0a24a"/></linearGradient>
+<linearGradient id="sun" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7c873"/><stop offset="1" stop-color="#f0a24a"/></linearGradient>
+<clipPath id="sc"><rect width="400" height="118"/></clipPath>
+<filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .3 0"/></filter>
+</defs>
+<rect width="400" height="170" fill="url(#sky)"/>
+<g clip-path="url(#sc)"><circle cx="300" cy="118" r="52" fill="url(#sun)"/><g fill="#e08a3a"><rect x="240" y="92" width="120" height="3"/><rect x="240" y="101" width="120" height="4"/><rect x="240" y="110" width="120" height="6"/></g></g>
+<path d="M150 118 L175 92 L190 104 L212 78 L236 106 L252 98 L270 118Z" fill="#08191b" opacity=".6"/>
+<rect y="116" width="400" height="54" fill="#1d9a95"/><rect y="128" width="400" height="6" fill="#178985"/><rect y="142" width="400" height="9" fill="#137572"/><rect y="158" width="400" height="12" fill="#0f5f5c"/>
+<g fill="#f7c873" opacity=".7"><rect x="276" y="121" width="48" height="2"/><rect x="284" y="134" width="34" height="2"/></g>
+<g fill="#08191b">
+<path d="M368 170 C364 140 368 112 382 80 L388 82 C376 112 374 140 378 170Z"/>
+<path d="M384 82 C364 64 338 66 322 82 C342 74 362 76 382 90Z"/><path d="M384 82 C398 62 420 60 430 70 C412 68 398 76 388 90Z"/><path d="M384 82 C376 58 358 48 340 50 C360 58 372 70 380 90Z"/><path d="M384 82 C368 84 354 98 350 116 C362 100 372 94 384 90Z"/>
+</g>
+<g><circle cx="378" cy="100" r="2.6" fill="#e8641e"/><circle cx="375" cy="118" r="2.6" fill="#f7c873"/><circle cx="373" cy="136" r="2.6" fill="#7ee0d8"/><circle cx="373" cy="154" r="2.6" fill="#e8641e"/></g>
+<path d="M384 70 l2.6 6.2 6.6 .2-5.2 4.2 1.8 6.4-5.8-3.8-5.8 3.8 1.8-6.4-5.2-4.2 6.6-.2Z" fill="#f7c873" stroke="#08191b" stroke-width="1"/>
+<rect width="400" height="170" filter="url(#grain)" opacity=".45"/>
+</svg>
+<div class="txt"><h1>The Hellyars' <span>Kauai Christmas</span></h1><div class="sub"><span class="count" id="count"><b>–</b><span>loading…</span></span><span>Brad · Chase · Owen · Trevor · Blake</span><span>Dec 21–26</span></div></div>
+</header>
+
+<style>
+.days{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:22px 16px 6px;max-width:760px;margin:0 auto;scrollbar-width:none}
+.days::-webkit-scrollbar{display:none}
+.chip{flex:none;scroll-snap-align:center;border:2.5px solid var(--ink);background:var(--card);border-radius:8px;padding:7px 12px;min-width:72px;min-height:64px;text-align:center;box-shadow:3px 3px 0 var(--ink)}
+.chip small{display:block;font-size:13px;font-weight:700;color:var(--mute)}
+.chip strong{font-family:Anton,sans-serif;font-weight:400;font-size:26px;line-height:1.05}
+.chip[aria-pressed=true]{background:var(--c);color:#fff;transform:translate(-1px,-2px);box-shadow:4px 5px 0 var(--ink)}
+.chip[aria-pressed=true] small{color:#fff}
+.chip .now{display:block;font-size:11px;font-weight:700;color:var(--acc)}
+.chip[aria-pressed=true] .now{color:#fff}
+.day{margin:14px auto 0;max-width:760px;padding:0 16px}
+.dcard{background:var(--card);border:2.5px solid var(--ink);border-radius:10px;overflow:hidden;box-shadow:5px 5px 0 var(--ink)}
+.dhead{background:var(--c);color:#fff;padding:16px 18px 14px;position:relative}
+.dhead small{font-weight:700;opacity:.95}
+.dhead h2{font-size:clamp(30px,8.5vw,40px);margin-top:4px}
+.dhead .vibe{position:absolute;right:14px;top:14px;background:rgba(0,0,0,.25);color:#fff;font-weight:700;font-size:12px;padding:4px 10px;border-radius:6px}
+.acc{list-style:none;margin:0;padding:4px 0}
+.acc li{border-bottom:1.5px dashed var(--line)}
+.acc li:last-child{border:0}
+.acc summary{list-style:none;display:grid;grid-template-columns:82px minmax(0,1fr) 22px;gap:10px;align-items:start;padding:13px 16px;cursor:pointer;min-height:48px}
+.acc summary::-webkit-details-marker{display:none}
+.acc time{font-weight:700;font-size:13px;color:var(--c2);padding-top:1px}
+.acc summary b{font-weight:700}
+.acc summary i{width:22px;height:22px;border-radius:50%;border:2px solid var(--ink);display:grid;place-items:center;font-style:normal;font-weight:700;font-size:14px;line-height:1;transition:transform .2s}
+.acc details[open] summary i{transform:rotate(45deg);background:var(--mus);color:#18120e}
+.acc details[open] summary{background:light-dark(#fff4e4,#1e3a37)}
+.body{padding:2px 16px 16px 108px;font-size:15px}
+.body p{margin:0 0 10px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.tags span{font-size:12px;font-weight:700;padding:4px 9px;border-radius:999px;background:light-dark(#e6f6f5,#123c39);color:light-dark(#0a6d68,#7ef0e8)}
+.lk{display:flex;flex-wrap:wrap;gap:8px}
+.acc li.add summary b::after,.acc li.swap summary b::after{content:' ★';color:var(--org)}
+.ebtn{margin-top:10px;border:1.5px solid var(--line);background:none;border-radius:8px;min-height:40px;padding:0 12px;font-weight:700;color:var(--acc)}
+.was{margin:10px 0 0;font-size:13px;color:var(--mute)}
+.ctl{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px;padding-top:10px;border-top:1.5px dashed var(--line)}
+.ctl .ebtn{margin:0;min-height:38px;font-size:14px}.ebtn:disabled{opacity:.35}
+.ebtn.del{color:#b8321e;margin-left:auto!important}
+.dfoot{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:4px 16px 12px;font-size:13px;color:var(--mute)}.dfoot .ebtn{margin:0;min-height:34px;font-size:13px}.mapb.alt{background:var(--org)}
+.mapb{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border-radius:10px;background:var(--deep);color:#fff;text-decoration:none;font-weight:700;font-size:14px;border:2px solid var(--ink)}
+@media(max-width:420px){.body{padding-left:16px}}
+.note{margin:4px 16px 16px;padding:12px 14px;border-radius:8px;background:light-dark(#fbe7d3,#3a2415);color:var(--ink);border-left-width:6px;border-left-color:var(--org);font-size:15px;border:2px solid var(--ink)}
+.note b{font-weight:700}
+.dnav{display:flex;justify-content:space-between;padding:10px 16px 0;max-width:760px;margin:0 auto}
+.dnav button{border:0;background:none;font-weight:700;color:var(--mute);min-height:44px;padding:0 6px}
+</style>
+<nav class="days" id="days" aria-label="Trip days"></nav>
+<style>
+.wx{max-width:760px;margin:10px auto 0;padding:0 16px}
+.wxh{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;font-size:13px;color:var(--mute)}
+.wxh h2{font-family:"DM Sans",sans-serif;font-weight:700;font-size:13px;color:var(--ink)}
+.wxh small{font-size:13px}
+.shores{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:6px}
+.sh{background:var(--card);border:1.5px solid var(--line);border-radius:8px;padding:6px 8px;display:grid;gap:0;text-decoration:none;color:inherit;font-size:12px;line-height:1.3}
+.sh.mine{border-color:var(--org)}
+.sh small{font-weight:700;font-size:11px;color:var(--mute)}
+.sh .t{display:flex;align-items:center;gap:4px;font-weight:700;font-size:15px}
+.sh .t span{font-weight:600;color:var(--mute);font-size:12px}
+.sh em{font-style:normal;color:var(--mute)}
+.sh .surf{color:var(--acc);font-weight:700}
+@media(max-width:359px){.shores{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.wxbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:6px;font-size:12px;color:var(--mute)}
+.wxbtn{border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:6px;min-height:32px;padding:0 10px;font-weight:700;font-size:12px}
+.wxbar a{color:var(--acc);font-weight:700}
+</style>
+<section class="wx" aria-labelledby="wxt">
+<div class="wxh"><h2 id="wxt">Weather by shore</h2><small id="wxd">Tap a shore for the NWS forecast</small></div>
+<div class="shores" id="shores"></div>
+<div class="wxbar" id="wxbar"></div>
+</section>
+
+<section class="day" id="day" aria-live="polite"></section>
+<div class="dnav"><button id="prev">‹ Previous day</button><button id="next">Next day ›</button></div>
+
+<style>
+.sec{max-width:760px;margin:36px auto 0;padding:0 16px}
+.sec h2{font-size:34px;margin-bottom:12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px}
+.bk{background:var(--card);border:2.5px solid var(--ink);border-radius:10px;padding:14px 16px;box-shadow:4px 4px 0 var(--c,var(--teal))}
+.bk small{color:var(--mute);font-weight:700;font-size:13px}
+.bk h3{font-size:22px;margin:3px 0 4px}
+.bk p{margin:0;font-size:15px}
+.code{display:inline-flex;align-items:center;gap:6px;margin-top:10px;border:2px solid var(--ink);border-radius:10px;background:none;padding:6px 10px;font-weight:700;min-height:40px}
+.code em{font-style:normal;font-weight:600;color:var(--mute);font-size:13px}
+.home{grid-column:1/-1}
+.more{margin-top:10px;border-top:1.5px dashed var(--line);padding-top:8px;font-size:15px}.more summary{cursor:pointer;font-weight:700;color:var(--acc);min-height:36px;display:flex;align-items:center}.more p{margin:6px 0 10px}.legs{margin:6px 0;padding-left:18px}.legs li{margin:3px 0}
+.addr{margin-top:10px;padding:12px;border-radius:12px;background:light-dark(#e6f6f5,#123c39);font-size:15px}
+.addr p{margin:0 0 8px}.addr b{display:block;margin-bottom:8px}
+.btns,.af{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.af .q{flex:1 1 200px;margin:0}
+.navb{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:2px solid var(--ink);border-radius:10px;background:var(--org);color:#fff;font-weight:700;text-decoration:none}
+.addr .m{display:inline-block;margin-top:10px;font-size:14px;font-weight:700;color:var(--acc)}
+.todo{background:light-dark(#fff0f3,#3a1f27);box-shadow:4px 4px 0 var(--pink)}
+.closed{display:grid;gap:8px}
+.closed div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;background:var(--card);border:2px solid var(--line);border-radius:12px;padding:10px 14px;font-size:15px}
+.closed s{color:var(--mute)}
+.closed span::before{content:"→ ";color:var(--acc);font-weight:700}
+.links{display:flex;flex-wrap:wrap;gap:8px}
+.links a{background:var(--card);border:2px solid var(--ink);border-radius:999px;padding:10px 14px;text-decoration:none;font-weight:700;font-size:15px;min-height:44px;display:inline-flex;align-items:center}
+.foot{max-width:760px;margin:30px auto 0;padding:0 16px;color:var(--mute);font-size:13px}
+</style>
+<section class="sec" id="bookings">
+<h2>Locked in</h2>
+<div class="grid" id="bk"></div>
+</section>
+
+<section class="sec">
+<h2>Closed since the hurricane</h2>
+<div class="closed" id="closed"></div>
+</section>
+
+<section class="sec">
+<h2>Check every morning</h2>
+<div class="links">
+<a href="https://hawaiibeachsafety.com">Surf &amp; beach safety</a>
+<a href="https://gohaena.com">Hāʻena conditions</a>
+<a href="https://openkauai.org">What's open on Kauai</a>
+<a href="https://dlnr.hawaii.gov/dsp/">State park notices</a>
+</div>
+<p style="font-size:15px;color:var(--mute);margin-top:12px">Swim only at lifeguarded beaches and ask the guard first. Turtles 10 ft, monk seals 50 ft. Never turn your back on the ocean.</p>
+</section>
+<p class="foot">Hours and closures were still shifting after Hurricane Lowell when this was made (mid-Dec 2026) — call ahead before long drives. Times are Hawaii time unless marked.</p>
+
+<style>
+.fab{position:fixed;right:max(18px,env(safe-area-inset-right));bottom:calc(18px + env(safe-area-inset-bottom));width:64px;height:64px;border-radius:50%;border:2.5px solid #18120e;background:var(--org);color:#fff;box-shadow:4px 4px 0 #18120e;display:grid;place-items:center;z-index:20;transition:transform .15s}
+.fab:active{transform:translate(2px,2px);box-shadow:2px 2px 0 #18120e}
+.next{position:fixed;border-radius:10px!important;left:max(14px,env(safe-area-inset-left));right:calc(max(18px,env(safe-area-inset-right)) + 78px);bottom:calc(18px + env(safe-area-inset-bottom));max-width:440px;z-index:19;display:none;grid-template-columns:auto minmax(0,1fr);gap:10px;align-items:center;text-align:left;border:2.5px solid #18120e;border-radius:16px;padding:8px 12px;background:var(--deep);color:#fff;box-shadow:4px 4px 0 #18120e;min-height:64px}
+.next.on{display:grid}
+
+.next i{width:12px;height:12px;border-radius:50%;background:var(--k,var(--mus))}
+.next small{display:block;font-size:12px;color:#a9d6d2;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.next strong{display:block;font-family:Anton,sans-serif;font-weight:400;font-size:20px;line-height:1.1;color:var(--k,var(--mus))}
+.next em{display:block;font-style:normal;font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.next.fly{background:var(--teal)}
+.next.fly small{color:#e2fffc}
+@media(max-width:430px){.fab{width:54px;height:54px;bottom:calc(12px + env(safe-area-inset-bottom));right:max(12px,env(safe-area-inset-right))}.fab svg{width:24px;height:24px}
+.next{min-height:54px;padding:6px 10px;bottom:calc(12px + env(safe-area-inset-bottom));left:max(10px,env(safe-area-inset-left));right:calc(max(12px,env(safe-area-inset-right)) + 64px)}
+.next strong{font-size:17px}.next em{display:none}.next small{font-size:11px}
+.ph h2{font-size:24px}body{padding-bottom:calc(90px + env(safe-area-inset-bottom))}}
+.sheet{position:fixed;inset:0;z-index:30;display:none}
+.sheet.open{display:block}
+.nub{overflow-y:auto;padding:8px 2px 6px;font-size:16px}.nub small{font-weight:700;font-size:13px}.nub h2{font-size:30px;margin:2px 0 6px}.nub .nuw{margin:0 0 12px;color:var(--mute)}.nub .nuw b{color:var(--acc)}.nub p{margin:0 0 12px}
+.scrim{position:absolute;inset:0;background:rgba(14,30,28,.5)}
+.panel{position:absolute;left:0;right:0;bottom:0;max-width:760px;margin:0 auto;max-height:88vh;max-height:88dvh;background:var(--bg);border-radius:24px 24px 0 0;border:2.5px solid var(--ink);border-bottom:0;display:flex;flex-direction:column;padding:10px 16px calc(12px + env(safe-area-inset-bottom));animation:up .22s ease-out}
+@keyframes up{from{transform:translateY(40px);opacity:0}}
+.grab{width:44px;height:5px;border-radius:9px;background:var(--line);margin:0 auto 10px}
+.ph{display:flex;align-items:center;gap:10px}
+.ph h2{font-size:28px;flex:1}
+.x{border:2px solid var(--ink);background:var(--card);border-radius:50%;width:44px;height:44px;font-size:22px;line-height:1}
+.q{width:100%;margin-top:10px;font:16px "DM Sans",sans-serif;padding:12px 14px;border-radius:12px;border:2px solid var(--ink);background:var(--card);color:var(--ink)}
+.ph,.q,.grab{flex:none}
+.cats{flex:none;display:flex;gap:8px;overflow-x:auto;padding:10px 0 4px;scrollbar-width:none}
+.cats button{flex:none;border:2px solid var(--ink);background:var(--card);border-radius:999px;padding:8px 14px;font-weight:700;font-size:14px;min-height:40px}
+.cats button[aria-pressed=true]{background:var(--deep);color:#fff}
+.res{overflow-y:auto;margin-top:6px;-webkit-overflow-scrolling:touch}
+.r{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;background:var(--card);border:2px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:8px}
+.r h3{font-family:"DM Sans",sans-serif;font-weight:700;font-size:16px}
+.rd{display:block;padding:0}
+.rd summary{list-style:none;display:grid;grid-template-columns:minmax(0,1fr) 24px;gap:10px;align-items:center;padding:12px 14px;cursor:pointer}
+.rd summary::-webkit-details-marker{display:none}
+.rd summary i{width:24px;height:24px;border-radius:50%;border:2px solid var(--ink);display:grid;place-items:center;font-style:normal;font-weight:700;line-height:1;transition:transform .2s}
+.rd[open] summary i{transform:rotate(45deg);background:var(--mus)}
+.rb{padding:0 14px 14px}.rb p{margin:0 0 10px;font-size:15px;color:var(--ink)}
+.mapb.ghost{background:var(--card);color:var(--ink)}
+button.mapb{font:inherit;font-weight:700;font-size:14px;cursor:pointer}
+.pick{display:grid;gap:12px;padding-bottom:12px}
+.pick h3{font-size:24px}
+.pick .lbl{font-weight:700;font-size:14px;color:var(--mute);margin:0}
+.dchips{display:flex;gap:6px;flex-wrap:wrap}
+.dchips button{border:2px solid var(--ink);background:var(--card);border-radius:8px;min-height:40px;padding:0 10px;font-weight:700;font-size:14px}
+.dchips button[aria-pressed=true]{background:var(--c,var(--org));color:#fff}
+.opt{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;align-items:center;border:2px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--card);cursor:pointer;font-size:15px}
+.opt:has(input:checked){border-color:var(--org)}
+.opt input[type=radio]{width:20px;height:20px;accent-color:#e8641e}
+.opt time{font-weight:700;color:var(--acc);font-size:13px;margin-right:6px}
+.tin{font:16px "DM Sans",sans-serif;padding:8px 10px;border-radius:8px;border:2px solid var(--line);background:var(--bg);color:var(--ink);margin-top:6px}
+.swaps{display:grid;gap:6px;max-height:42vh;overflow-y:auto}
+.prow{display:flex;gap:8px;flex-wrap:wrap}
+.pmsg{font-size:14px;color:var(--acc);font-weight:700;margin:0}
+.r p{margin:2px 0 0;font-size:14px;color:var(--mute)}
+.r .tag{font-size:12px;font-weight:700;color:var(--acc)}
+.r .shut{color:var(--pink)}
+.r a{background:var(--deep);color:#fff;text-decoration:none;border-radius:10px;padding:10px 12px;font-weight:700;font-size:14px;min-height:44px;display:flex;align-items:center}
+.r.web{border-style:dashed}
+</style>
+<button class="next" id="next-up" aria-live="polite"><i></i><span><small id="nu-what">Next up</small><strong id="nu-time">–</strong><em id="nu-msg"></em></span></button>
+<div class="sheet" id="nuSheet" role="dialog" aria-modal="true" aria-label="Next up"><div class="scrim" id="nuScrim"></div><div class="panel"><div class="grab"></div><div class="ph"><h2>Next up</h2><button class="x" id="nuX" aria-label="Close">×</button></div><div class="nub" id="nuBody"></div></div></div>
+<button class="fab" id="fab" aria-label="Search things to do nearby">
+<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg>
+</button>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sh">
+<div class="scrim" id="scrim"></div>
+<div class="panel">
+<div class="grab"></div>
+<div class="ph"><h2 id="sh">Find something good</h2><button class="x" id="close" aria-label="Close">×</button></div>
+<input class="q" id="q" type="search" placeholder="Shave ice, turtles, poke, sunset…" autocomplete="off">
+<div class="cats" id="cats"></div>
+<div class="res" id="res"></div>
+</div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>

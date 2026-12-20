@@ -221,7 +221,7 @@ renderDays();renderDay();
 requestAnimationFrame(()=>{const a=daysEl.querySelector('[aria-pressed=true]');a&&a.scrollIntoView({inline:'center',block:'nearest'})});
 
 
-// shore forecast (asks Claude to search current forecasts; cached on this phone)
+// live shore forecast (Open-Meteo; cached on this phone)
 const SH=[['north','North','Hanalei',22.204,-159.499],['east','East','Kapaʻa',22.075,-159.319],['south','South','Poʻipū',21.877,-159.459],['west','West','Waimea',21.957,-159.669]];
 const nws=(la,lo)=>`https://forecast.weather.gov/MapClick.php?lat=${la}&lon=${lo}`;
 const ico=k=>{k=(k||'').toLowerCase();const c='currentColor';
@@ -234,25 +234,33 @@ let wx=null;try{wx=JSON.parse(localStorage.getItem('kx-wx')||'null')}catch(e){}
 let sampleFn=null,wxBusy=false,wxErr='';
 const shoresEl=document.getElementById('shores'),wxbar=document.getElementById('wxbar'),wxd=document.getElementById('wxd');
 const ymd=i=>`2026-12-${String(DAYS[i].d).padStart(2,'0')}`;
+const skyOf=c=>c==null?'':c===0?'Sunny':c===1?'Mostly sunny':c===2?'Partly cloudy':c===3?'Cloudy':c<50?'Fog':c<58?'Drizzle':c<68?'Rain':c<78?'Showers':c<83?'Showers':c<95?'Showers':'Storms';
 const drawWx=()=>{
-const want=ymd(sel);let day=null,note='';
-if(wx&&Array.isArray(wx.days)){day=wx.days.find(d=>d.date===want);if(!day&&wx.days.length){const lastD=wx.days[wx.days.length-1].date;day=want>lastD?null:wx.days[0];note=want>lastD?`Forecast for ${DAYS[sel].w} ${DAYS[sel].d} isn't out yet`:''}}
-wxd.textContent=day?`${new Date(day.date+'T12:00:00').toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'})}${note?' · '+note:''}`:(note||'Tap a shore for the NWS forecast');
-shoresEl.innerHTML=SH.map(([k,n,place,la,lo])=>{const f=day&&day.shores&&day.shores[k];
-return `<a class="sh${k==='east'?' mine':''}" href="${nws(la,lo)}" title="${esc(place)}"><small>${n}</small>${f?`<span class="t">${ico(f.sky)}${esc(f.hi)}°<span>/${esc(f.lo)}°</span></span><em>${f.rain!=null&&f.rain!==''?`${esc(f.rain)}% rain`:esc(f.sky)}</em>${f.surf?`<span class="surf">${esc(f.surf)}</span>`:''}`:`<span class="t">NWS →</span><em>${esc(place)}</em>`}</a>`}).join('');
+const want=ymd(sel),todayH=new Intl.DateTimeFormat('en-CA',{timeZone:'Pacific/Honolulu'}).format(new Date());let day=null,note='';
+if(wx&&Array.isArray(wx.days)){day=wx.days.find(d=>d.date===want)||null;if(!day&&wx.days.length){const lastD=wx.days[wx.days.length-1].date;if(want>lastD)note=`${DAYS[sel].w} ${DAYS[sel].d} forecast isn't out yet`;else{day=wx.days.find(d=>d.date===todayH)||wx.days[0];note='showing today'}}}
+const isToday=day&&day.date===todayH,now=isToday&&wx.now&&wx.fetched&&Date.now()-wx.fetched<3*3600e3?wx.now:null;
+wxd.textContent=day?`${new Date(day.date+'T12:00:00').toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'})}${isToday?' · today':''}${note?' · '+note:''}`:(note||(wxBusy?'Loading…':'Forecast loading'));
+shoresEl.innerHTML=SH.map(([k,n,place])=>{const f=day&&day.shores&&day.shores[k],c=now&&now[k];
+return `<div class="sh${k==='east'?' mine':''}" title="${esc(place)}"><small>${n} shore</small>${f?`<span class="t">${ico(f.sky)}${esc(f.hi)}°<span>/${esc(f.lo)}°</span></span><em class="sky">${esc(f.sky)}</em>${f.rain!=null&&f.rain!==''?`<em>${esc(f.rain)}% rain</em>`:''}${c?`<span class="now">Now ${esc(c.t)}°</span>`:''}`:`<span class="t">—</span><em>${wxBusy?'Loading…':'No forecast'}</em>`}</div>`}).join('');
 const upd=wx&&wx.fetched?`Updated ${new Date(wx.fetched).toLocaleString('en-US',{weekday:'short',hour:'numeric',minute:'2-digit'})}`:'';
-wxbar.innerHTML=sampleFn?`<button class="wxbtn" id="wxgo"${wxBusy?' disabled':''}>${wxBusy?'Checking…':wx?'Refresh forecast':'Load live forecast'}</button><span>${esc(wxErr||upd)}</span>${wx&&wx.sources&&wx.sources.length?wx.sources.slice(0,2).map(x=>/^https:\/\//.test(x.url)?`<a href="${esc(x.url)}">${esc(x.title||'source')}</a>`:'').join(' '):''}`:`<span>${esc(upd)}</span>`};
-const loadWx=async()=>{if(!sampleFn||wxBusy)return;wxBusy=true;wxErr='';drawWx();
-const today=new Intl.DateTimeFormat('en-CA',{timeZone:'Pacific/Honolulu'}).format(new Date());
-try{const v=await sampleFn.json(`Search the web for the current National Weather Service (or other reliable) daily forecast for Kauai, Hawaii, by shore: north (Hanalei), east (Kapaa), south (Poipu), west (Waimea). Today in Hawaii is ${today}. Cover each day from today through 2026-12-26 that a forecast exists for (at most 7 days). For each shore and day give the high and low in °F as numbers, a short sky description (e.g. "Sunny", "Partly cloudy", "Showers"), the chance of rain as a number 0-100, and a short surf height if the surf forecast gives one (e.g. "6-9 ft"), otherwise "". Return only JSON: {"days":[{"date":"YYYY-MM-DD","shores":{"north":{"hi":0,"lo":0,"sky":"","rain":0,"surf":""},"east":{...},"south":{...},"west":{...}}}],"sources":[{"title":"","url":""}]}`,{webSearch:true});
-if(!v||!Array.isArray(v.days)||!v.days.length)throw {message:'No forecast came back'};
-v.days.sort((a,b)=>a.date<b.date?-1:1);wx={days:v.days,sources:Array.isArray(v.sources)?v.sources:[],fetched:Date.now()};
-try{localStorage.setItem('kx-wx',JSON.stringify(wx))}catch(_){}
-}catch(e){wxErr=e&&e.code==='rate_limited'?'Busy — try again in a bit':e&&e.code==='not_granted'?'Forecast access not allowed':'Couldn\'t load — tap a shore for NWS'}
+wxbar.innerHTML=`<button class="wxbtn" id="wxgo"${wxBusy?' disabled':''}>${wxBusy?'Checking…':'Refresh'}</button><span>${esc(wxErr||upd)}</span>`};
+const saveWx=v=>{wx=v;try{localStorage.setItem('kx-wx',JSON.stringify(wx))}catch(_){}};
+const loadOM=async()=>{const q=k=>SH.map(s=>s[k]).join(',');
+const r=await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${q(3)}&longitude=${q(4)}&current=temperature_2m,weather_code&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&temperature_unit=fahrenheit&timezone=Pacific%2FHonolulu&forecast_days=10`);
+if(!r.ok)throw {message:'bad status'};let a=await r.json();if(!Array.isArray(a))a=[a];if(a.length!==4||!a[0].daily)throw {message:'bad shape'};
+const days=a[0].daily.time.map((date,i)=>({date,shores:Object.fromEntries(SH.map(([k],j)=>{const d=a[j].daily;return [k,{hi:Math.round(d.temperature_2m_max[i]),lo:Math.round(d.temperature_2m_min[i]),sky:skyOf(d.weather_code[i]),rain:d.precipitation_probability_max[i]}]}))}));
+const now=Object.fromEntries(SH.map(([k],j)=>[k,{t:Math.round(a[j].current.temperature_2m),sky:skyOf(a[j].current.weather_code)}]));
+saveWx({days,now,fetched:Date.now(),src:'om'})};
+const loadAI=async()=>{const today=new Intl.DateTimeFormat('en-CA',{timeZone:'Pacific/Honolulu'}).format(new Date());
+const v=await sampleFn.json(`Search the web for the current National Weather Service daily forecast for Kauai, Hawaii, by shore: north (Hanalei), east (Kapaa), south (Poipu), west (Waimea). Today in Hawaii is ${today}. Cover each day from today through 2026-12-26 that a forecast exists for. For each shore and day give the high and low in °F as numbers, a short sky description ("Sunny", "Partly cloudy", "Cloudy", "Showers", "Rain", "Storms"), and the chance of rain 0-100. Return only JSON: {"days":[{"date":"YYYY-MM-DD","shores":{"north":{"hi":0,"lo":0,"sky":"","rain":0},"east":{...},"south":{...},"west":{...}}}]}`,{webSearch:true});
+if(!v||!Array.isArray(v.days)||!v.days.length)throw {message:'none'};v.days.sort((a,b)=>a.date<b.date?-1:1);saveWx({days:v.days,fetched:Date.now(),src:'ai'})};
+const loadWx=async()=>{if(wxBusy)return;wxBusy=true;wxErr='';drawWx();
+try{await loadOM()}catch(e){try{if(!sampleFn)throw e;await loadAI()}catch(e2){wxErr='Couldn\'t load the forecast — try Refresh'}}
 wxBusy=false;drawWx()};
 wxbar.addEventListener('click',e=>{if(e.target.id==='wxgo')loadWx()});
 shoresReady=true;drawWx();
-(async()=>{try{const c=window.claude;sampleFn=c&&c.use?await c.use('sample'):null}catch(e){sampleFn=null}drawWx()})();
+(async()=>{try{const c=window.claude;sampleFn=c&&c.use?await c.use('sample'):null}catch(e){sampleFn=null}if(!wx||wx.src!=='om'||Date.now()-wx.fetched>3600e3)loadWx()})();
+setInterval(()=>{if(!wxBusy&&wx&&Date.now()-wx.fetched>3600e3)loadWx()},600e3);
 
 // bookings + condo address
 const bkEl=document.getElementById('bk');
